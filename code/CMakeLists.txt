@@ -49,6 +49,7 @@ add_library(engine_lib
 target_include_directories(engine_lib PUBLIC
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/external/glad/include>
+    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/external/stb>
     $<INSTALL_INTERFACE:include>
 )
 sll_set_target_warnings(engine_lib)

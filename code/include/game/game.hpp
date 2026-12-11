@@ -8,6 +8,6 @@ class Game
 public:
     explicit Game();
 private:
-    Window m_nativeWindow;
+    Window m_gameWindow;
 };
 }

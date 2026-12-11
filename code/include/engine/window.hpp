@@ -1,3 +1,4 @@
+#pragma once
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 #include <string>
@@ -16,7 +17,7 @@ public:
     Window& operator=(Window&& other) = delete;
 
 private:
-    GLFWwindow* m_window;
+    GLFWwindow* m_nativeWindow;
 
 };
 }

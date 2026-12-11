@@ -15,4 +15,11 @@
         Choose profile. Core profile removes deprecated legacy OpenGL calls, while compatibility profiles keeps deprecated OpenGL and built-in GLSL functions.
         Then pick the extensions.
 
-
+# Window creation Windows
+    Start with glfwInit().
+    Call glfwWindowHint() to set hint for the upcoming window. If the hints are invalid, it will not be applied.
+    Some hints are platform specific. These may be set on any platform but they will only affect their specific platform
+    Create native window with glfwCreateWindow(). Glfw create 1 context bundled with each window, so we don't need to create a separate context.
+    Make the window's context current using glfwMakeContextCurrent() so that the next GL calls are applied to it. 
+    Call gladLoadGLLoader() to load OpenGL functions.
+    Finally, call glViewport() to specify the affine transformation of x and y from normalized device coordinates to window coordinates. OpengGL works with normalized device coordinates (-1 <= x,y <= 1). We want to transform it to (0,0) at bottom left to (width, height) at top right corner. 
