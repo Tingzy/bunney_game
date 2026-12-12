@@ -23,3 +23,13 @@
     Make the window's context current using glfwMakeContextCurrent() so that the next GL calls are applied to it. 
     Call gladLoadGLLoader() to load OpenGL functions.
     Finally, call glViewport() to specify the affine transformation of x and y from normalized device coordinates to window coordinates. OpengGL works with normalized device coordinates (-1 <= x,y <= 1). We want to transform it to (0,0) at bottom left to (width, height) at top right corner. 
+
+# Texture
+    Load image and store as raw data using stbi_load().
+    Generate texture: glGenTextures(). The number of images is th number of textures.
+    Bind it: glBindTexture() to tell OpenGL whch texture object the subsequent GL calls should apply to.Same concept as makeCurrent.
+    Upload raw pixel to GPU with glTexImage2D. Once glTexImage2D is called, the currently bound texture object now has the texture image attached to it.
+    Call glGenerateMipmap() to generate different levels of mipmaps textures that corresponds to the distance of the objects.
+    Remember to stbi_image_free() after the image data has been uploaded to GPU by glTextImage2D().
+
+

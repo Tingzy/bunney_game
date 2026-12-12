@@ -16,7 +16,6 @@ public:
     //int getHeight() const;
 
 private:
-    unsigned char *img = nullptr;
     GLuint m_texture;
     int m_width = 0;
     int m_height = 0;
